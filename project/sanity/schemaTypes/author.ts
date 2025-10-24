@@ -7,7 +7,7 @@ export const author = defineType({
     title: "author",
     type: "document",
     icon: UserIcon,
-    fields [
+    fields: [
         defineField({
             name: "id",
             type: "number",
