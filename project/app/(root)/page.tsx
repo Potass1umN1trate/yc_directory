@@ -1,23 +1,17 @@
 import SearchForm from "@/components/SearchForm";
-import StartupCard from "@/components/StartupCard";
+import StartupCard, { StartupTypeCard } from "@/components/StartupCard";
+import { sanityFetch, SanityLive } from "@/sanity/lib/live";
+import { STARTUPS_QUERY } from "@/sanity/lib/queries";
+// import { json } from "stream/consumers";
 
 export default async function Home({ searchParams }: {
   searchParams: Promise<{ query?: string }>
 }) {
     const query = (await searchParams).query;  
+    const params = { search: query || [] };
+    const { data: posts } = await sanityFetch({ query: STARTUPS_QUERY });
 
-    const posts = [
-      {
-        _createdAt: new Date(),
-        views: 55,
-        author: { _id: 1, name: "Adrian Blabla"},
-        _id: 1,
-        description: "This is a discription",
-        image: "https://gratisography.com/wp-content/uploads/2024/11/gratisography-augmented-reality-1170x780.jpg",
-        category: "Robots",
-        title: "We Robots",
-    }
-  ];
+    console.log(JSON.stringify(posts, null, 2));
     
   return (
     <>
@@ -36,7 +30,7 @@ export default async function Home({ searchParams }: {
 
         <ul className="mt-7 card_grid">
           { posts?.length > 0 ? (
-              posts.map((post: StartupCardType, index: number) => (
+              posts.map((post: StartupTypeCard, index: number) => (
                 <StartupCard key={post?._id} post={post} />
               ))
           ) : (
@@ -44,6 +38,8 @@ export default async function Home({ searchParams }: {
           )}
         </ul>
       </section>
+
+      <SanityLive />
     </>
   )
 }
